@@ -2,6 +2,7 @@ from modelos import Prestador, ServicoPorHora, ServicoFixo, ServicoComVisita
 
 # Contas de demonstração. Os dados ficam em memória enquanto a aplicação estiver aberta.
 cliente_demo = None
+# === ETAPA 2 (APOIO): MASSA DE DADOS INICIAL ===
 marcos = Prestador(
     "Marcos Lima", "Indaiatuba",
     "Eletricista residencial com experiência em instalações e pequenos reparos.",

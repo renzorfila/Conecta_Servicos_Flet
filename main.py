@@ -1,3 +1,4 @@
+# === ETAPA 4: INTERFACE E EXECUÇÃO (FLET) ===
 import flet as ft
 
 from modelos import Cliente, ServicoPorHora, ServicoFixo, ServicoComVisita

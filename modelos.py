@@ -1,3 +1,4 @@
+# === ETAPA 1: CLASSES BASE E ENCAPSULAMENTO ===
 class Pessoa:
     def __init__(self, nome):
         self.__nome = ""
@@ -16,6 +17,7 @@ class Pessoa:
         return self.get_nome()
 
 
+# === ETAPA 3: HERANÇA E POLIMORFISMO ===
 class Cliente(Pessoa):
     def __init__(self, nome, cidade="Indaiatuba"):
         super().__init__(nome)
@@ -27,6 +29,7 @@ class Cliente(Pessoa):
     def get_cidade(self):
         return self.__cidade
 
+# === ETAPA 2: REGRAS DE NEGÓCIO E __str__ ===
     def contratar(self, servico, horas=1):
         contrato = Contrato(self, servico, horas)
         self.__contratos.append(contrato)
@@ -144,6 +147,7 @@ class Servico:
             raise ValueError("O preço precisa ser maior que zero.")
         self.__preco_base = float(preco)
 
+# Polimorfismo: sobrescrita de calcular_preco e descricao_preco
     def calcular_preco(self, horas): return self.__preco_base
     def descricao_preco(self): return f"R$ {self.__preco_base:.2f} fixo"
 
@@ -166,7 +170,7 @@ class Servico:
     def __str__(self):
         return f"{self._nome} [{self._categoria}] - {self._prestador.get_nome()} - {self.descricao_preco()}"
 
-
+v
 class ServicoPorHora(Servico):
     def calcular_preco(self, horas):
         if horas <= 0: raise ValueError("A quantidade de horas deve ser maior que zero.")
@@ -196,7 +200,7 @@ class Contrato:
         self.__cliente = cliente
         self.__servico = servico
         self.__horas = horas
-        self.__total = servico.calcular_preco(horas)
+        self.__total = servico.calcular_preco(horas) # Chamada polimórfica em Contrato.__init__
         self.__concluido = False
         self.__avaliado = False
 
@@ -210,6 +214,8 @@ class Contrato:
         self.__concluido = True
         self.__servico.get_prestador().adicionar_notificacao(f"O serviço '{self.__servico.get_nome()}' foi marcado como concluído pelo cliente.")
 
+
+# === ETAPA 2: REGRAS DE NEGÓCIO E __str__ ===
     def avaliar(self, nota, comentario):
         if not self.__concluido: raise ValueError("Conclua o serviço antes de avaliar.")
         if self.__avaliado: raise ValueError("Este serviço já foi avaliado.")
