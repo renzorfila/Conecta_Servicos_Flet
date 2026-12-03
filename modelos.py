@@ -170,7 +170,6 @@ class Servico:
     def __str__(self):
         return f"{self._nome} [{self._categoria}] - {self._prestador.get_nome()} - {self.descricao_preco()}"
 
-v
 class ServicoPorHora(Servico):
     def calcular_preco(self, horas):
         if horas <= 0: raise ValueError("A quantidade de horas deve ser maior que zero.")
