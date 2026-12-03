@@ -2,15 +2,6 @@
 
 Aplicação acadêmica feita em Python com Flet e Programação Orientada a Objetos.
 
-## Executar
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-py -m pip install -r requirements.txt
-py main.py
-```
-
 ## Contas de demonstração
 
 Na primeira tela, escolha uma das opções:
